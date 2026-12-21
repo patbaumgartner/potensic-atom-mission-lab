@@ -8,6 +8,16 @@ updates:
       time: "06:00"
       timezone: Europe/Zurich
     open-pull-requests-limit: 10
+    ignore:
+      # Held at 6 on purpose: this is the copy typescript-eslint resolves, and it
+      # refuses to load against TS 7 (no programmatic API yet; tracked in
+      # typescript-eslint/typescript-eslint#10940). Type checking and building
+      # already run on TS 7 via tsgo (@typescript/native-preview), so the lint
+      # toolchain loses nothing. Drop this ignore once typescript-eslint
+      # supports TS >= 7.1; gitgrader's frontend runs the same side-by-side
+      # setup with a "typescript7" alias.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     labels:
       - dependencies
     groups:
